@@ -1,0 +1,36 @@
+{
+  "name": "hsk",
+  "version": "1.0.0",
+  "description": "HSK — AgriTrade / Bazaar Diary Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "db:init": "node -e \"require('./db').ensureSchema().then(()=>{console.log('Schema ready');process.exit(0)})\"",
+    "db:migrate": "node scripts/migrate-db.js",
+    "db:audit-verify": "node scripts/verify-audit-schema.js",
+    "db:diagnose": "node scripts/diagnose-db.js",
+    "db:backfill-hindi": "node scripts/backfill-party-hindi.js",
+    "test": "node scripts/check-hindi-convert.js && node scripts/check-sales-cess.js && node scripts/check-containers.js && node scripts/check-openings.js && node scripts/check-dashboard-credits.js && node scripts/check-prev-credit.js && node scripts/check-migration-review.js && node scripts/check-zero-rate.js",
+    "test:containers": "node scripts/check-containers.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "bcryptjs": "^3.0.3",
+    "connect-pg-simple": "^10.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "firebase-admin": "^13.0.0",
+    "multer": "^2.4.0",
+    "node-cron": "^3.0.3",
+    "node-dbf": "^0.4.0",
+    "pg": "^8.23.0",
+    "pg-large-object": "^2.0.0",
+    "sanscript": "^0.0.2",
+    "sqlite3": "^6.0.1"
+  }
+}

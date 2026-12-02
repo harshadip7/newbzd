@@ -1,0 +1,38 @@
+# Flutter / Dart
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/build/
+app/.pub-cache/
+app/.pub/
+app/android/.gradle/
+app/android/local.properties
+app/ios/.symlinks/
+*.iml
+
+# Go
+server/blobs/
+server/relay
+server/*.test
+
+# Secrets / keys — never commit
+*.jks
+*.keystore
+*.p12
+.env
+.env-r
+**/key.properties
+**/google-services.json
+
+# Heavy / generated / runtime — keep the rollback baseline small
+node_modules/
+uploads/
+*.tar.gz
+.opencode/
+*.bak-*
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/

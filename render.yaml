@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: bazaar-diary-team-test
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /login.html
+    envVars:
+      - key: STAGING_DATABASE_ADMIN_URL
+        fromDatabase:
+          name: bazaar-diary-team-db
+          property: connectionString
+      - key: STAGING_DB_APP_PASSWORD
+        generateValue: true
+      - key: STAGING_DB_MIGRATION_PASSWORD
+        generateValue: true
+      - key: STAGING_SUPERADMIN_USERNAME
+        value: bazaar-team-admin
+      - key: STAGING_SUPERADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: ENABLE_ANDROID_WORKSPACE
+        value: "0"
+
+databases:
+  - name: bazaar-diary-team-db
+    databaseName: bazaardiary_team_qa
+    user: bazaardiary_qa_bootstrap
+    region: singapore
+    plan: free
+    postgresMajorVersion: "17"
+    ipAllowList: []
